@@ -3,9 +3,11 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// ─── TYPES ────────────────────────────────────────────────────────────────────
 type Billing = "monthly" | "annual";
 type PlanId = "start" | "pro" | "fundador" | "elite";
 
+// ─── PAYMENT LINKS ────────────────────────────────────────────────────────────
 const payLinks: Record<string, string> = {
   "start-monthly":  "https://pay.kiwify.com.br/FjQNNbZ",
   "pro-monthly":    "https://pay.kiwify.com.br/voUUktf",
@@ -21,6 +23,7 @@ function getPayLink(plan: PlanId, billing: Billing): string {
   return payLinks[`${plan}-${billing}`] ?? "#";
 }
 
+// ─── PLANS DATA ───────────────────────────────────────────────────────────────
 const plans = [
   {
     id: "start" as PlanId,
@@ -84,6 +87,7 @@ const plans = [
   },
 ];
 
+// ─── FEATURES EXAMPLES ────────────────────────────────────────────────────────
 const siteFeatures = [
   { icon: "📅", title: "Agendamento Online",     desc: "Calendário integrado para seus clientes marcarem horários." },
   { icon: "💬", title: "Chat ao Vivo",            desc: "Atendimento em tempo real direto no site." },
@@ -99,6 +103,7 @@ const siteFeatures = [
   { icon: "🔒", title: "Área do Membro",          desc: "Conteúdo exclusivo para clientes cadastrados." },
 ];
 
+// ─── REFERRAL DATA ────────────────────────────────────────────────────────────
 const rewards = [
   { label: "6 meses + 1 indicação",   result: "7 meses" },
   { label: "6 meses + 2 indicações",  result: "8 meses" },
@@ -112,6 +117,7 @@ const exampleCodes = [
   { code: "ALPHAWEB",    bonus: "+1 mês" },
 ];
 
+// ─── ANIMATION VARIANT ────────────────────────────────────────────────────────
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
   visible: (i: number) => ({
@@ -120,11 +126,14 @@ const fadeUp = {
   }),
 };
 
+// ─── MAIN PAGE ────────────────────────────────────────────────────────────────
 export default function JaydJowPage() {
   const [billing, setBilling]       = useState<Billing>("monthly");
   const [selected, setSelected]     = useState<PlanId | null>(null);
-  const [vagas, setVagas]           = useState(13);
+  const [vagas, setVagas]           = useState(13); // 7 já preenchidas de 20
 
+
+  // Simula ocupação dinâmica do plano Fundador
   useEffect(() => {
     const t = setInterval(() => {
       setVagas((v) => (v > 8 ? v - 1 : v));
@@ -134,6 +143,7 @@ export default function JaydJowPage() {
 
   const handleSelectPlan = (id: PlanId) => {
     setSelected(id);
+    // Se fundador, força billing para annual
     if (id === "fundador") setBilling("annual");
   };
 
@@ -141,11 +151,16 @@ export default function JaydJowPage() {
 
   return (
     <main className="bg-[#0D0D0D] min-h-screen overflow-x-hidden">
+
+      {/* ═══════════════════════════════════════════════════════════════
+          HERO SECTION
+      ═══════════════════════════════════════════════════════════════ */}
       <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6">
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-[600px] h-[600px] rounded-full bg-[#738290]/10 blur-[120px]" />
         </div>
         <div className="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto">
+          {/* Logo */}
           <motion.div className="flex items-center gap-3 mb-14"
             variants={fadeUp} initial="hidden" animate="visible" custom={0.1}>
             <img
@@ -184,6 +199,9 @@ export default function JaydJowPage() {
         </motion.div>
       </section>
 
+      {/* ═══════════════════════════════════════════════════════════════
+          EXPERIENCE SECTION
+      ═══════════════════════════════════════════════════════════════ */}
       <section className="relative py-28 px-6 overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-[600px] h-[400px] rounded-full bg-[#738290]/6 blur-[120px]" />
@@ -219,6 +237,7 @@ export default function JaydJowPage() {
               </motion.div>
             ))}
           </div>
+          {/* Email */}
           <motion.div className="mt-20 flex items-center gap-6" initial="hidden" whileInView="visible" viewport={{ once: true }} custom={5} variants={fadeUp}>
             <div className="flex-1 h-px bg-gradient-to-r from-transparent to-[#738290]/20" />
             <span className="text-[10px] tracking-[0.25em] uppercase text-[#738290]/40">Contato</span>
@@ -230,6 +249,9 @@ export default function JaydJowPage() {
         </div>
       </section>
 
+      {/* ═══════════════════════════════════════════════════════════════
+          SITE FEATURES EXAMPLES
+      ═══════════════════════════════════════════════════════════════ */}
       <section className="relative py-28 px-6 overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-[500px] h-[300px] rounded-full bg-[#738290]/5 blur-[100px]" />
@@ -261,6 +283,9 @@ export default function JaydJowPage() {
         </div>
       </section>
 
+      {/* ═══════════════════════════════════════════════════════════════
+          PRICING SECTION
+      ═══════════════════════════════════════════════════════════════ */}
       <section id="planos" className="relative py-28 px-6 overflow-hidden">
         <div className="absolute top-0 inset-x-0 flex justify-center pointer-events-none">
           <div className="w-[700px] h-[280px] rounded-full bg-[#738290]/8 blur-[100px]" />
@@ -279,7 +304,9 @@ export default function JaydJowPage() {
             </p>
           </motion.div>
 
+          {/* Toggle */}
           <motion.div className="flex flex-col items-center gap-3 mb-10" initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0.4} variants={fadeUp}>
+            {/* Chamada de atenção para o anual */}
             <motion.div
               animate={{ opacity: [0.7, 1, 0.7], y: [0, -2, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -308,6 +335,7 @@ export default function JaydJowPage() {
                   {b==="monthly" ? "6 Meses" : "Anual"}
                 </button>
               ))}
+              {/* Glow ao selecionar anual */}
               {billing === "annual" && (
                 <motion.div
                   className="absolute inset-0 rounded-full pointer-events-none"
@@ -330,6 +358,7 @@ export default function JaydJowPage() {
             )}
           </motion.div>
 
+          {/* Mensagem seleção */}
           <AnimatePresence>
             {selected && (
               <motion.p key="msg" initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
@@ -339,8 +368,10 @@ export default function JaydJowPage() {
             )}
           </AnimatePresence>
 
+          {/* Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             {plans.map((plan, i) => {
+              // Fundador: só aparece no modo anual
               if (plan.founderOnly && billing === "monthly") return null;
               const isSelected = selected === plan.id;
               const price = plan.founderOnly
@@ -362,6 +393,7 @@ export default function JaydJowPage() {
                           ? "border-[#738290]/40 bg-white/[0.02]"
                           : "border-[#738290]/15 bg-white/[0.015] hover:border-[#738290]/30"
                   }`}>
+                  {/* Linha topo */}
                   <div className={`absolute top-0 left-0 right-0 h-px transition-all duration-500 ${
                     isSelected ? "bg-[#738290]"
                     : plan.founderOnly ? "bg-gradient-to-r from-transparent via-[#738290] to-transparent"
@@ -369,6 +401,7 @@ export default function JaydJowPage() {
                     : "bg-transparent"
                   }`} />
 
+                  {/* Badge */}
                   {plan.badge && (
                     <span className={`inline-block text-[9px] tracking-[0.12em] uppercase px-3 py-1 rounded-full mb-3 ${
                       plan.founderOnly
@@ -379,6 +412,7 @@ export default function JaydJowPage() {
                     </span>
                   )}
 
+                  {/* Contador vagas — só Fundador */}
                   {plan.founderOnly && (
                     <div className="flex items-center gap-2 mb-3">
                       <div className="flex gap-1">
@@ -395,6 +429,7 @@ export default function JaydJowPage() {
                   <p className="text-[10px] tracking-[0.2em] uppercase text-[#738290] mb-1">{plan.name}</p>
                   <p className="text-[11px] text-[#F5F5F5]/30 tracking-wide mb-4">{plan.desc}</p>
 
+                  {/* Preço */}
                   <div className="mb-1 flex items-baseline gap-1">
                     <span className="text-[#738290] text-base" style={{ fontFamily:"'Playfair Display',serif" }}>R$</span>
                     <span className="text-[#F5F5F5] text-3xl italic leading-none" style={{ fontFamily:"'Playfair Display',serif", letterSpacing:"-0.02em" }}>
@@ -432,6 +467,7 @@ export default function JaydJowPage() {
             Todos os planos possuem permanência mínima de 6 meses.
           </motion.p>
 
+          {/* ── Sistema de Indicação ── */}
           <motion.div className="text-center mb-12" initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0} variants={fadeUp}>
             <span className="inline-block text-[10px] tracking-[0.2em] uppercase text-[#738290] border border-[#738290]/25 rounded-full px-4 py-1.5 mb-6">
               Programa de Recompensas
@@ -488,9 +524,14 @@ export default function JaydJowPage() {
               <p className="text-[11px] text-[#738290]/45 leading-relaxed">Meses acumulados sem limite máximo. Válido durante toda a assinatura ativa.</p>
             </motion.div>
           </div>
+
+
         </div>
       </section>
 
+      {/* ═══════════════════════════════════════════════════════════════
+          PORTFOLIO SECTION
+      ═══════════════════════════════════════════════════════════════ */}
       <section className="relative py-28 px-6 overflow-hidden">
         <div className="absolute inset-0 flex items-end justify-center pointer-events-none">
           <div className="w-[800px] h-[200px] rounded-full bg-[#738290]/5 blur-[100px]" />
@@ -540,6 +581,9 @@ export default function JaydJowPage() {
         </div>
       </section>
 
+      {/* ═══════════════════════════════════════════════════════════════
+          PAYMENT PORTAL
+      ═══════════════════════════════════════════════════════════════ */}
       <section id="pagamento" className="relative py-28 px-6 overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-[600px] h-[400px] rounded-full bg-[#738290]/8 blur-[120px]" />
@@ -597,6 +641,7 @@ export default function JaydJowPage() {
             Pagamento seguro · Processado pela Kiwify
           </motion.p>
 
+          {/* Rodapé / email */}
           <motion.div className="mt-16 flex items-center gap-6" initial="hidden" whileInView="visible" viewport={{ once: true }} custom={4} variants={fadeUp}>
             <div className="flex-1 h-px bg-gradient-to-r from-transparent to-[#738290]/15" />
             <a href="mailto:jaydjow@gmail.com" className="text-[11px] text-[#738290]/40 hover:text-[#738290] transition-colors tracking-wider">
@@ -606,6 +651,7 @@ export default function JaydJowPage() {
           </motion.div>
         </div>
       </section>
+
     </main>
   );
 }
